@@ -589,7 +589,7 @@ export const USUARIOS: UserDefinition[] = [
     nombre: "Miguel Guerrero",
     puesto: "Coordinación del Almacen de Producto Terminado",
     role: "PUESTO",
-    permisos: ["P_142"], // Solo ve el suyo
+    permisos: ["D_6", "P_142"], // ALMACEN DE PRODUCTO TERMINADO primero y Coordinación al final
   },
   {
     username: "Adrian",
