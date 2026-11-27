@@ -8,15 +8,17 @@ datasource db {
 
 // ======================================================
 // NODO DE MENÚ / ORGANIZACIÓN (Árbol N-Niveles)
-// Permite cualquier profundidad:
-// DIRECCION -> PRODUCTO TERMINADO -> CENTRO DE ANALISIS
-// OPERACIONES -> BOTAS -> BOTAS I -> CORTE
+// Soporta dos árboles paralelos:
+// - vista: "DEPTO" (Estructura por Departamentos 1..36 + Esquema)
+// - vista: "PUESTO" (Estructura por Puestos 100..610 + Diagrama Puestos)
 // ======================================================
 model MenuNode {
   id           Int          @id @default(autoincrement())
+  codigo       String       @unique // Clave única para asignar permisos fácilmente (ej. "D_1", "P_100", "P_312_14")
+  vista        String       @default("DEPTO") // "DEPTO" | "PUESTO"
   nombre       String
   orden        Int          @default(1)
-  imageName    String?      // Archivo de imagen asociado (ej. "1.png", "esquema.jpg")
+  imageName    String?      // Archivo de imagen asociado (ej. "1.png", "100.png", "esquema.jpg")
   tipoEspecial String?      // "mbc" (color café) | "esquema" (color negro) | null (estilo normal)
   parentId     Int?
   parent       MenuNode?    @relation("MenuHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
@@ -33,7 +35,8 @@ model User {
   username String           @unique
   password String
   nombre   String
-  role     String           @default("NIVEL 5")
+  puesto   String?
+  role     String           @default("NIVEL 5") // "NIVEL 1" = Superusuario (Director General & Gerencia CH con selector de vistas)
 
   permisos UserPermission[]
 }

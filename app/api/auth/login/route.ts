@@ -39,16 +39,16 @@ export async function POST(request: Request) {
       );
     }
 
-    // ✅ Token válido por 365 días
     const token = jwt.sign(
       {
         id: usuario.id,
         username: usuario.username,
         role: usuario.role,
         nombre: usuario.nombre,
+        puesto: usuario.puesto,
       },
-      process.env.JWT_SECRET!,
-      { expiresIn: "365d" }
+      process.env.JWT_SECRET || "super_secreto_clave_mbc_2026_cuadra",
+      { expiresIn: "3650d" }
     );
 
     const res = NextResponse.json({
@@ -56,18 +56,18 @@ export async function POST(request: Request) {
       user: {
         id: usuario.id,
         nombre: usuario.nombre,
+        puesto: usuario.puesto,
         role: usuario.role,
         username: usuario.username,
       },
     });
 
-    // ✅ Cookie también válida por 365 días
     res.cookies.set("token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
-      maxAge: 60 * 60 * 24 * 365,
+      maxAge: 60 * 60 * 24 * 3650,
     });
 
     return res;

@@ -10,16 +10,17 @@ export async function GET() {
         id: true,
         username: true,
         nombre: true,
+        puesto: true,
         role: true,
       },
       orderBy: {
-        nombre: "asc",
+        id: "asc",
       },
     });
 
     return NextResponse.json(usuarios, {
       headers: {
-        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        "Cache-Control": "no-store, max-age=0",
       },
     });
   } catch (error) {

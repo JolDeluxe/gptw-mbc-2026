@@ -30,13 +30,15 @@ export async function GET(request: Request) {
     }
   }
 
-  // 2. Si no existe, usar fallback automático de prueba (100.png, 101.png o cualquier imagen existente)
+  // 2. Si no existe, usar fallback automático de prueba (1.png, 100.png o cualquier imagen existente)
   if (!fs.existsSync(finalPath)) {
-    const testFallback = path.join(BASE_PATH, "100.png");
-    if (fs.existsSync(testFallback)) {
-      finalPath = testFallback;
+    const testFallback1 = path.join(BASE_PATH, "1.png");
+    const testFallback100 = path.join(BASE_PATH, "100.png");
+    if (fs.existsSync(testFallback1)) {
+      finalPath = testFallback1;
+    } else if (fs.existsSync(testFallback100)) {
+      finalPath = testFallback100;
     } else {
-      // Fallback a imagen estática del proyecto
       const publicFallback = path.join(process.cwd(), "public", "img", "01_Cuadra.webp");
       if (fs.existsSync(publicFallback)) {
         finalPath = publicFallback;

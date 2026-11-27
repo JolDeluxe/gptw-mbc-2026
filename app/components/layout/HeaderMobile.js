@@ -6,20 +6,32 @@ export default function HeaderMobile({ user }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState([]);
+  const [vistaActiva, setVistaActiva] = useState("DEPTO");
   const [expandedNodes, setExpandedNodes] = useState(new Set());
   const [loggingOut, setLoggingOut] = useState(false);
+
+  const isSuperUser = user?.role === "NIVEL 1";
 
   const fetchMenu = useCallback(() => {
     if (!user?.username) return;
 
-    fetch(`/api/menu?username=${encodeURIComponent(user.username)}`, { cache: "no-store" })
+    fetch(
+      `/api/menu?username=${encodeURIComponent(user.username)}&vista=${vistaActiva}`,
+      { cache: "no-store" }
+    )
       .then((res) => {
+        if (res.status === 404 || res.status === 401) {
+          localStorage.removeItem("usuario_mbc");
+          document.cookie = "token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT;";
+          router.replace("/login");
+          return null;
+        }
         if (!res.ok) throw new Error(`HTTP error ${res.status}`);
         return res.json();
       })
-      .then((data) => Array.isArray(data) && setMenu(data))
+      .then((data) => data && Array.isArray(data) && setMenu(data))
       .catch((err) => console.error("Error al cargar menú móvil:", err));
-  }, [user]);
+  }, [user, vistaActiva, router]);
 
   useEffect(() => {
     fetchMenu();
@@ -63,7 +75,7 @@ export default function HeaderMobile({ user }) {
 
   const getNodeColorClassMobile = (node) => {
     if (node.tipoEspecial === "mbc") return "text-[#78350f] font-black";
-    if (node.tipoEspecial === "esquema") return "text-black font-black";
+    if (node.tipoEspecial === "esquema") return "text-blue-700 font-black";
     return "text-gray-900 font-bold";
   };
 
@@ -109,7 +121,7 @@ export default function HeaderMobile({ user }) {
   };
 
   return (
-    <nav className="lg:hidden bg-white w-full shadow-sm sticky top-0 z-50">
+    <nav className="sm:hidden bg-white w-full shadow-sm sticky top-0 z-50">
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
         <button
           onClick={() => setOpen(!open)}
@@ -143,8 +155,38 @@ export default function HeaderMobile({ user }) {
           />
 
           <div className="absolute top-full left-0 w-full bg-white z-50 shadow-xl max-h-[85vh] flex flex-col">
-            <div className="px-5 py-4 border-b border-gray-100">
-              <p className="text-xs font-bold uppercase">{user?.nombre}</p>
+            <div className="px-5 py-4 border-b border-gray-100 flex flex-col gap-2">
+              <div>
+                <p className="text-xs font-bold uppercase text-gray-900">{user?.nombre}</p>
+                {user?.puesto && (
+                  <p className="text-[10px] font-semibold uppercase text-amber-800">{user.puesto}</p>
+                )}
+              </div>
+
+              {isSuperUser && (
+                <div className="grid grid-cols-2 gap-1 bg-gray-100 p-1 rounded-lg border border-gray-200 mt-1">
+                  <button
+                    onClick={() => setVistaActiva("DEPTO")}
+                    className={`text-[10px] font-bold uppercase py-1.5 rounded-md transition-all ${
+                      vistaActiva === "DEPTO"
+                        ? "bg-amber-950 text-white shadow-sm"
+                        : "text-gray-600"
+                    }`}
+                  >
+                    Por Depto
+                  </button>
+                  <button
+                    onClick={() => setVistaActiva("PUESTO")}
+                    className={`text-[10px] font-bold uppercase py-1.5 rounded-md transition-all ${
+                      vistaActiva === "PUESTO"
+                        ? "bg-amber-950 text-white shadow-sm"
+                        : "text-gray-600"
+                    }`}
+                  >
+                    Por Puesto
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="flex-1 overflow-y-auto">

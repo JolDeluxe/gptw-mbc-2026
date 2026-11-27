@@ -14,7 +14,7 @@ function LayoutContent({ children }) {
 
     const updateBg = () => {
       setBgImage(
-        window.innerWidth >= 1024
+        window.innerWidth >= 640
           ? "/img/img_fondo.webp"
           : "/img/img_fondo_m.webp"
       );

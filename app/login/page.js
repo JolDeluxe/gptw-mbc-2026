@@ -2,6 +2,18 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
+/**
+ * Normaliza un texto eliminando acentos/diacríticos, espacios dobles y pasándolo a minúsculas
+ * para que la búsqueda sea 100% insensible a acentos (ej. "raul", "raúl", "diseno", "diseño", "almacen", "almacén").
+ */
+function normalizeText(str = "") {
+  return str
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
 export default function LoginPage() {
   const router = useRouter();
 
@@ -21,7 +33,7 @@ export default function LoginPage() {
   // Fondo dinámico
   useEffect(() => {
     const updateBackground = () => {
-      setBgImage(window.innerWidth >= 1024 ? "/img/A2.webp" : "/img/2.webp");
+      setBgImage(window.innerWidth >= 640 ? "/img/A2.webp" : "/img/2.webp");
     };
 
     updateBackground();
@@ -31,7 +43,7 @@ export default function LoginPage() {
 
   // Cargar lista de usuarios para el selector
   useEffect(() => {
-    fetch("/api/auth/users")
+    fetch("/api/auth/users", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {
@@ -53,13 +65,14 @@ export default function LoginPage() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Filtrar usuarios en tiempo real por nombre o username
+  // Filtrar usuarios en tiempo real sin importar acentos ni mayúsculas (admite palabras sueltas)
   const filteredUsers = usuarios.filter((u) => {
-    const q = searchQuery.toLowerCase();
-    return (
-      u.nombre.toLowerCase().includes(q) ||
-      u.username.toLowerCase().includes(q)
-    );
+    const q = normalizeText(searchQuery);
+    if (!q) return true;
+    const target = normalizeText(`${u.nombre} ${u.puesto || ""}`);
+    // Permite buscar varias palabras en cualquier orden (ej. "produccion botas" o "ramirez")
+    const terms = q.split(/\s+/);
+    return terms.every((term) => target.includes(term));
   });
 
   const handleSubmit = async (e) => {
@@ -106,7 +119,7 @@ export default function LoginPage() {
       className="min-h-screen flex items-center justify-center relative bg-cover bg-center transition-all duration-500"
       style={{ backgroundImage: `url(${bgImage})` }}
     >
-      {/* Overlay con desenfoque elegante */}
+      {/* Overlay */}
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
 
       {/* CONTENEDOR MODAL */}
@@ -135,7 +148,7 @@ export default function LoginPage() {
           </p>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 text-red-700 text-xs font-semibold rounded-lg border border-red-200 flex items-center gap-2 animate-shake">
+            <div className="mb-4 p-3 bg-red-50 text-red-700 text-xs font-semibold rounded-lg border border-red-200 flex items-center gap-2">
               <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
               </svg>
@@ -143,8 +156,12 @@ export default function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            
+          {/* autoComplete="off" evita que el navegador rellene campos erróneamente */}
+          <form onSubmit={handleSubmit} autoComplete="off" className="flex flex-col gap-4">
+            {/* Inputs señuelo ocultos para evitar que Chrome/Edge fuerce el autocompletado encima del buscador */}
+            <input type="text" name="prevent_autofill_user" className="hidden" tabIndex={-1} autoComplete="off" />
+            <input type="password" name="prevent_autofill_pass" className="hidden" tabIndex={-1} autoComplete="new-password" />
+
             {/* SELECT CON BUSCADOR INTEGRADO */}
             <div className="relative" ref={dropdownRef}>
               <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
@@ -170,13 +187,20 @@ export default function LoginPage() {
                       </svg>
                     )}
                   </div>
-                  <span className={`text-sm truncate ${selectedUser ? "font-bold text-gray-800" : "text-gray-400 font-medium"}`}>
-                    {selectedUser ? selectedUser.nombre : (loadingUsers ? "Cargando usuarios..." : "Elige tu nombre...")}
-                  </span>
+                  <div className="flex flex-col truncate">
+                    <span className={`text-sm truncate ${selectedUser ? "font-bold text-gray-800" : "text-gray-400 font-medium"}`}>
+                      {selectedUser ? selectedUser.nombre : (loadingUsers ? "Cargando usuarios..." : "Elige tu nombre o puesto...")}
+                    </span>
+                    {selectedUser?.puesto && (
+                      <span className="text-[10px] text-amber-800/80 font-medium truncate leading-tight">
+                        {selectedUser.puesto}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <svg
-                  className={`w-4 h-4 text-gray-400 transition-transform ${dropdownOpen ? "rotate-180 text-amber-900" : ""}`}
+                  className={`w-4 h-4 text-gray-400 transition-transform shrink-0 ${dropdownOpen ? "rotate-180 text-amber-900" : ""}`}
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -185,20 +209,27 @@ export default function LoginPage() {
                 </svg>
               </div>
 
-              {/* MENÚ FLOTANTE CON BUSCADOR */}
+              {/* MENÚ FLOTANTE CON BUSCADOR SIN ACENTOS NI AUTOCOMPLETADO */}
               {dropdownOpen && (
-                <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-gray-200 z-50 overflow-hidden animate-fadeIn">
+                <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-gray-200 z-50 overflow-hidden">
                   {/* Buscador interno */}
                   <div className="p-2 border-b border-gray-100 bg-gray-50 flex items-center gap-2">
                     <svg className="w-4 h-4 text-gray-400 shrink-0 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                     <input
-                      type="text"
-                      placeholder="Buscar por nombre..."
+                      type="search"
+                      name="collaborator_filter_search"
+                      placeholder="Buscar por nombre o puesto..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       onClick={(e) => e.stopPropagation()}
+                      autoComplete="off"
+                      autoCorrect="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                      data-lpignore="true"
+                      data-form-type="other"
                       autoFocus
                       className="w-full bg-transparent text-xs text-gray-800 placeholder-gray-400 focus:outline-none py-1"
                     />
@@ -206,7 +237,7 @@ export default function LoginPage() {
                       <button
                         type="button"
                         onClick={() => setSearchQuery("")}
-                        className="text-gray-400 hover:text-gray-600 text-xs px-1"
+                        className="text-gray-400 hover:text-gray-600 text-xs px-1 cursor-pointer"
                       >
                         ✕
                       </button>
@@ -214,7 +245,7 @@ export default function LoginPage() {
                   </div>
 
                   {/* Lista de opciones filtradas */}
-                  <div className="max-h-56 overflow-y-auto divide-y divide-gray-50">
+                  <div className="max-h-60 overflow-y-auto divide-y divide-gray-50">
                     {filteredUsers.length > 0 ? (
                       filteredUsers.map((u) => (
                         <div
@@ -224,17 +255,22 @@ export default function LoginPage() {
                             setDropdownOpen(false);
                             setSearchQuery("");
                           }}
-                          className={`px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:bg-amber-50/70 transition-colors ${
-                            selectedUser?.id === u.id ? "bg-amber-100/60" : ""
+                          className={`px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:bg-stone-100/80 transition-colors ${
+                            selectedUser?.id === u.id ? "bg-stone-100" : ""
                           }`}
                         >
                           <div>
                             <p className="text-xs font-bold text-gray-900 leading-tight">
                               {u.nombre}
                             </p>
+                            {u.puesto && (
+                              <p className="text-[10px] text-stone-500 font-medium mt-0.5">
+                                {u.puesto}
+                              </p>
+                            )}
                           </div>
                           {selectedUser?.id === u.id && (
-                            <svg className="w-4 h-4 text-amber-900" fill="currentColor" viewBox="0 0 20 20">
+                            <svg className="w-4 h-4 text-amber-900 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                             </svg>
                           )}
@@ -242,7 +278,7 @@ export default function LoginPage() {
                       ))
                     ) : (
                       <div className="px-4 py-6 text-center text-xs text-gray-400">
-                        No se encontró ningún colaborador con ese nombre.
+                        No se encontró ningún colaborador con "{searchQuery}".
                       </div>
                     )}
                   </div>
@@ -257,9 +293,12 @@ export default function LoginPage() {
               </label>
               <input
                 type="password"
+                name="mbc_access_key"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                autoComplete="new-password"
+                data-lpignore="true"
                 className="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm bg-gray-50/50 hover:bg-white focus:bg-white focus:ring-2 focus:ring-amber-900/20 focus:border-amber-900 focus:outline-none transition-all"
               />
             </div>
