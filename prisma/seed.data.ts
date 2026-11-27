@@ -717,7 +717,7 @@ export const USUARIOS: UserDefinition[] = [
     nombre: "Arturo Hernandez",
     puesto: "Supervisor de Cintos",
     role: "PUESTO",
-    permisos: ["D_24", "P_331"], // CINTOS + Supervisor de Cintos
+    permisos: ["P_331"], // Solo ve su puesto
   },
   {
     username: "Cristobal_Bautista",
@@ -725,7 +725,7 @@ export const USUARIOS: UserDefinition[] = [
     nombre: "Cristóbal Bautista",
     puesto: "Supervisor de Billeteras",
     role: "PUESTO",
-    permisos: ["D_25", "P_332"], // BILLETERAS + Supervisor de Billeteras
+    permisos: ["P_332"], // Solo ve su puesto
   },
   {
     username: "Fernando_Castillo",
@@ -733,7 +733,7 @@ export const USUARIOS: UserDefinition[] = [
     nombre: "Fernando Castillo",
     puesto: "Supervisor de Chamarras",
     role: "PUESTO",
-    permisos: ["D_26", "P_333"], // CHAMARRAS + Supervisor de Chamarras
+    permisos: ["P_333"], // Solo ve su puesto
   },
   {
     username: "Jose_Castillo",
@@ -741,7 +741,7 @@ export const USUARIOS: UserDefinition[] = [
     nombre: "Jose Castillo",
     puesto: "Supervisor de Bolsas",
     role: "PUESTO",
-    permisos: ["D_27", "P_334"], // BOLSAS + Supervisor de Bolsas
+    permisos: ["P_334"], // Solo ve su puesto
   },
   {
     username: "Sergio_Arenas",
