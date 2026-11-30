@@ -39,8 +39,8 @@ export const ESTRUCTURA_DEPTOS_2026: NodeDefinition[] = [
     orden: 2,
     image: "2.png",
     children: [
-      { codigo: "D_3", nombre: "CALIDAD", orden: 1, image: "3.png" },
-      { codigo: "D_4", nombre: "COMPRAS", orden: 2, image: "4.png" },
+      { codigo: "D_3", nombre: "CALIDAD", orden: 1, image: "4.png" },
+      { codigo: "D_4", nombre: "COMPRAS", orden: 2, image: "3.png" },
       {
         codigo: "D_5",
         nombre: "PRODUCTO TERMINADO",
