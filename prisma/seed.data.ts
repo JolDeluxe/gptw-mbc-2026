@@ -621,7 +621,7 @@ export const USUARIOS: UserDefinition[] = [
     nombre: "Jorge Espinosa",
     puesto: "Jefatura de Producción Botas Planta I",
     role: "JEFATURA",
-    permisos: ["D_14", "D_15", "D_16", "P_310"],
+    permisos: ["D_13", "D_14", "D_15", "D_16", "D_17", "P_310"],
   },
   {
     username: "Isaac_Arriaga",
