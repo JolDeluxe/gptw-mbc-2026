@@ -493,7 +493,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Paz_Luna",
-    password: "Paz123",
+    password: "Paz*9012",
     nombre: "Paz Luna",
     puesto: "Gerencia Operativa",
     role: "GERENCIA",
@@ -509,7 +509,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Norma_Lopez",
-    password: "Norma123",
+    password: "Norma*5410",
     nombre: "Norma Lopez",
     puesto: "Gerencia de Diseño",
     role: "GERENCIA",
@@ -517,7 +517,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Daniela_Arrieta",
-    password: "Daniela123",
+    password: "Daniela*4387",
     nombre: "Daniela Arrieta",
     puesto: "Gerencia de Imagen y Publicidad",
     role: "GERENCIA",
@@ -529,7 +529,7 @@ export const USUARIOS: UserDefinition[] = [
   // ==================================================
   {
     username: "Ricardo",
-    password: "Ricardo123",
+    password: "Ricardo*8144",
     nombre: "Ricardo Murillo",
     puesto: "Jefatura de Compras",
     role: "JEFATURA",
@@ -537,7 +537,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Valeria",
-    password: "Valeria123",
+    password: "Valeria*1908",
     nombre: "Valeria Cisneros",
     puesto: "Jefatura de Compras MP",
     role: "PUESTO",
@@ -545,7 +545,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Pedro_Rangel",
-    password: "Pedro123",
+    password: "Pedro*1100",
     nombre: "Pedro Rangel",
     puesto: "Coordinación del Almacen de Pieles Exóticas",
     role: "PUESTO",
@@ -553,7 +553,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Raul",
-    password: "Raul123",
+    password: "Raul*5393",
     nombre: "Raúl Hernandez",
     puesto: "Jefatura de Calidad",
     role: "JEFATURA",
@@ -561,7 +561,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Victor",
-    password: "Victor123",
+    password: "Victor*5857",
     nombre: "Victor de Haro",
     puesto: "Coordinación de Calidad Botas",
     role: "PUESTO",
@@ -569,7 +569,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Luis_Hernandez",
-    password: "Luis123",
+    password: "Luis*3927",
     nombre: "Luis Hernandez",
     puesto: "Jefatura de Distribución y Logística",
     role: "JEFATURA",
@@ -577,7 +577,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Armando",
-    password: "Armando123",
+    password: "Armando*6647",
     nombre: "Armando Ramirez",
     puesto: "Jefatura del Almacen de Producto Terminado",
     role: "PUESTO",
@@ -585,7 +585,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Miguel_Guerrero",
-    password: "Miguel123",
+    password: "Miguel*7770",
     nombre: "Miguel Guerrero",
     puesto: "Coordinación del Almacen de Producto Terminado",
     role: "PUESTO",
@@ -593,7 +593,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Adrian",
-    password: "Adrian123",
+    password: "Adrian*9814",
     nombre: "Adrian Zambrano",
     puesto: "Coordinación del Centro de Análisis",
     role: "PUESTO",
@@ -605,7 +605,7 @@ export const USUARIOS: UserDefinition[] = [
   // ==================================================
   {
     username: "Emma_Tapia",
-    password: "Emma123",
+    password: "Emma*1593",
     nombre: "Emma Tapia",
     puesto: "Jefatura de Contabilidad y Tesorería",
     role: "PUESTO",
@@ -617,7 +617,7 @@ export const USUARIOS: UserDefinition[] = [
   // ==================================================
   {
     username: "Jorge_Espinosa",
-    password: "Jorge123",
+    password: "Jorge*4076",
     nombre: "Jorge Espinosa",
     puesto: "Jefatura de Producción Botas Planta I",
     role: "JEFATURA",
@@ -625,7 +625,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Isaac_Arriaga",
-    password: "Isaac123",
+    password: "Isaac*4997",
     nombre: "Isaac Arriaga",
     puesto: "Supervisor de Corte",
     role: "PUESTO",
@@ -633,7 +633,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Carmen_Godinez",
-    password: "Carmen123",
+    password: "Carmen*6916",
     nombre: "Carmen Godinez",
     puesto: "Supervisor de Preliminares",
     role: "PUESTO",
@@ -641,7 +641,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Jose_Alcala",
-    password: "Jose123",
+    password: "Jose*3673",
     nombre: "Jose Alcala",
     puesto: "Supervisor de Pespunte",
     role: "PUESTO",
@@ -649,7 +649,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Fernando_Ramos",
-    password: "Fernando123",
+    password: "Fernando*6318",
     nombre: "Fernando Ramos",
     puesto: "Jefatura de Producción Botas Planta II",
     role: "JEFATURA",
@@ -657,7 +657,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Ricardo_Ramirez",
-    password: "Ricardo123",
+    password: "Ricardo*4580",
     nombre: "Ricardo Ramírez",
     puesto: "Supervisor de Avíos",
     role: "PUESTO",
@@ -665,7 +665,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Mario_Ramirez",
-    password: "Mario123",
+    password: "Mario*7362",
     nombre: "Mario Ramirez",
     puesto: "Supervisor de Acabado",
     role: "PUESTO",
@@ -673,7 +673,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Nayir_Aldana",
-    password: "Nayir123",
+    password: "Nayir*9702",
     nombre: "Nayir Aldana",
     puesto: "Team Leader de Acabado",
     role: "PUESTO",
@@ -681,7 +681,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Cecilia_Alcantar",
-    password: "Cecilia123",
+    password: "Cecilia*4491",
     nombre: "Cecilia Alcantar",
     puesto: "Team Leader de Adorno",
     role: "PUESTO",
@@ -689,7 +689,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Susana_Ortiz",
-    password: "Susana123",
+    password: "Susana*7537",
     nombre: "Susuana Ortiz",
     puesto: "Team Leader de Adorno",
     role: "PUESTO",
@@ -697,7 +697,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Jesus_Tejero",
-    password: "Jesus123",
+    password: "Jesus*8692",
     nombre: "Jesús Tejero",
     puesto: "Team Leader de Adorno",
     role: "PUESTO",
@@ -705,7 +705,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Agustin_Acosta",
-    password: "Agustin123",
+    password: "Agustin*9201",
     nombre: "Agustin Acosta",
     puesto: "Jefatura de Producción Accesorios",
     role: "JEFATURA",
@@ -713,7 +713,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Arturo_Hernandez",
-    password: "Arturo123",
+    password: "Arturo*4606",
     nombre: "Arturo Hernandez",
     puesto: "Supervisor de Cintos",
     role: "PUESTO",
@@ -721,7 +721,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Cristobal_Bautista",
-    password: "Cristobal123",
+    password: "Cristobal*8135",
     nombre: "Cristóbal Bautista",
     puesto: "Supervisor de Billeteras",
     role: "PUESTO",
@@ -729,7 +729,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Fernando_Castillo",
-    password: "Fernando123",
+    password: "Fernando*9914",
     nombre: "Fernando Castillo",
     puesto: "Supervisor de Chamarras",
     role: "PUESTO",
@@ -737,7 +737,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Jose_Castillo",
-    password: "Jose123",
+    password: "Jose*9116",
     nombre: "Jose Castillo",
     puesto: "Supervisor de Bolsas",
     role: "PUESTO",
@@ -745,7 +745,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Sergio_Arenas",
-    password: "Sergio123",
+    password: "Sergio*7078",
     nombre: "Sergio Arenas",
     puesto: "Jefatura de Desarrollo Botas",
     role: "JEFATURA",
@@ -753,7 +753,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Alma_Martinez",
-    password: "Alma123",
+    password: "Alma*1517",
     nombre: "Alma Martinez",
     puesto: "Jefatura de Desarrollo Accesorios",
     role: "JEFATURA",
@@ -761,7 +761,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Rodrigo_Correa",
-    password: "Rodrigo123",
+    password: "Rodrigo*9895",
     nombre: "Rodrigo Correa",
     puesto: "Jefatura de Ingeniería",
     role: "JEFATURA",
@@ -769,7 +769,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Carlos_Villegas",
-    password: "Carlos123",
+    password: "Carlos*3116",
     nombre: "Carlos Villegas",
     puesto: "Jefatura de Mantenimiento",
     role: "JEFATURA",
@@ -777,7 +777,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Eduardo_Munoz",
-    password: "Eduardo123",
+    password: "Eduardo*5589",
     nombre: "Eduardo Muñoz",
     puesto: "Jefatura de Maquilas",
     role: "JEFATURA",
@@ -789,7 +789,7 @@ export const USUARIOS: UserDefinition[] = [
   // ==================================================
   {
     username: "Blenda_Rodriguez",
-    password: "Blenda123",
+    password: "Blenda*2693",
     nombre: "Blenda Rodriguez",
     puesto: "Jefatura de Capital Humano",
     role: "PUESTO",
@@ -797,7 +797,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Brandon_Diaz",
-    password: "Brandon123",
+    password: "Brandon*3010",
     nombre: "Brandon Diaz",
     puesto: "Coordinación de Seguridad Industrial",
     role: "PUESTO",
@@ -805,7 +805,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Jesus_Mora",
-    password: "Jesus123",
+    password: "Jesus*1037",
     nombre: "Jesús Mora",
     puesto: "Coordinación de Seguridad Patrimonial",
     role: "PUESTO",
@@ -817,7 +817,7 @@ export const USUARIOS: UserDefinition[] = [
   // ==================================================
   {
     username: "Emma_Castaneda",
-    password: "Emma123",
+    password: "Emma*1088",
     nombre: "Emma Castañeda",
     puesto: "Jefatura de Diseño",
     role: "PUESTO",
@@ -829,7 +829,7 @@ export const USUARIOS: UserDefinition[] = [
   // ==================================================
   {
     username: "Elsa_Rodriguez",
-    password: "Elsa123",
+    password: "Elsa*9297",
     nombre: "Elsa Rodriguez",
     puesto: "Jefatura de Marketing Digital",
     role: "PUESTO",
