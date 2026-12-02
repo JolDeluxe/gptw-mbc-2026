@@ -649,7 +649,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Fernando_Ramos",
-    password: "Fernando*6318",
+    password: "Fernando*3315",
     nombre: "Fernando Ramos",
     puesto: "Jefatura de Producción Botas Planta II",
     role: "JEFATURA",
@@ -705,7 +705,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Agustin_Acosta",
-    password: "Agustin*9201",
+    password: "Agustin*3175",
     nombre: "Agustin Acosta",
     puesto: "Jefatura de Producción Accesorios",
     role: "JEFATURA",
