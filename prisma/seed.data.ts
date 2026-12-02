@@ -485,7 +485,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Lucia",
-    password: "Lucia123",
+    password: "Luciafranco123",
     nombre: "Lucia Franco",
     puesto: "Gerencia Administrativa",
     role: "NIVEL 1",
@@ -501,7 +501,7 @@ export const USUARIOS: UserDefinition[] = [
   },
   {
     username: "Oscar_Pardo",
-    password: "Oscar123",
+    password: "Pardo123",
     nombre: "Oscar Pardo",
     puesto: "Gerencia de Capital Humano",
     role: "NIVEL 1",
