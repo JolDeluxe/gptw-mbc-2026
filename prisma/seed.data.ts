@@ -709,7 +709,7 @@ export const USUARIOS: UserDefinition[] = [
     nombre: "Agustin Acosta",
     puesto: "Jefatura de Producción Accesorios",
     role: "JEFATURA",
-    permisos: ["D_24", "D_25", "D_26", "D_27", "P_330"], // CINTOS, BILLETERAS, CHAMARRAS, BOLSAS y JEFATURA DE PRODUCCIÓN ACCESORIOS al final
+    permisos: ["D_23", "D_24", "D_25", "D_26", "D_27", "P_330"], // ACCESORIOS, CINTOS, BILLETERAS, CHAMARRAS, BOLSAS y JEFATURA DE PRODUCCIÓN ACCESORIOS al final
   },
   {
     username: "Arturo_Hernandez",
